@@ -1,11 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-task-form',
-  imports: [],
-  templateUrl: './task-form.html',
-  styleUrl: './task-form.css'
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './task-form.html'
 })
-export class TaskForm {
+export class TaskFormComponent {
+  newTask = '';
+  @Output() taskCreated = new EventEmitter<string>();
 
+  addTask() {
+    if (this.newTask.trim()) {
+      this.taskCreated.emit(this.newTask);
+      this.newTask = '';
+    }
+  }
 }

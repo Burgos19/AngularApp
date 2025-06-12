@@ -1,11 +1,27 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-task-item',
-  imports: [],
+  standalone: true,
   templateUrl: './task-item.html',
-  styleUrl: './task-item.css'
+  imports: [CommonModule]
 })
-export class TaskItem {
+export class TaskItemComponent {
+  @Input() task!: { name: string; status: 'pendiente' | 'terminada' | 'entregada' };
 
+  @Output() remove = new EventEmitter<void>();
+  @Output() update = new EventEmitter<'terminada' | 'entregada'>();
+
+  markAsDone() {
+    this.update.emit('terminada');
+  }
+
+  markAsDelivered() {
+    this.update.emit('entregada');
+  }
+
+  removeTask() {
+    this.remove.emit();
+  }
 }
