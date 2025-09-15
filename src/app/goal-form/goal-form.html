@@ -1,0 +1,66 @@
+<!-- goal-form.component.html -->
+<form [formGroup]="goalForm" (ngSubmit)="onSubmit()" class="goal-form">
+  <div class="form-row">
+    <div class="form-group">
+      <label for="title"> La meta que quieres escribela aqui</label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        placeholder="escribe aquie"
+        class="form-control"
+        [class.error]="getFieldError('title')"
+      />
+      <div class="error-message" *ngIf="getFieldError('title')">
+        {{ getFieldError('title') }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="category"> Categoría</label>
+      <select id="category" formControlName="category" class="form-control">
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="description"> Descripción</label>
+    <textarea
+      id="description"
+      formControlName="description"
+      placeholder="Describe tu meta ..."
+      rows="3"
+      class="form-control"
+      [class.error]="getFieldError('description')"
+    ></textarea>
+    <div class="error-message" *ngIf="getFieldError('description')">
+      {{ getFieldError('description') }}
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="status"> Estado inicial</label>
+      <select id="status" formControlName="status" class="form-control">
+        <option value="planificando"> Planificando</option>
+        <option value="en-progreso"> En Proceso</option>
+        <option value="lograda"> Meta Cumplida</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="targetDate"> Fecha del objetivo (opcional)</label>
+      <input
+        type="date"
+        id="targetDate"
+        formControlName="targetDate"
+        class="form-control"
+      />
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="!goalForm.valid" class="submit-btn">
+     Meta
+  </button>
+</form>

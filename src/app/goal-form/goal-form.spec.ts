@@ -1,17 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TaskItemComponent } from './task-item';
 
-describe('TaskItemComponent', () => {
-  let component: TaskItemComponent;
-  let fixture: ComponentFixture<TaskItemComponent>;
+import { GoalForm } from './goal-form';
+
+describe('GoalForm', () => {
+  let component: GoalForm;
+  let fixture: ComponentFixture<GoalForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ TaskItemComponent ]
+      imports: [GoalForm]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TaskItemComponent);
+    fixture = TestBed.createComponent(GoalForm);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -20,4 +21,3 @@ describe('TaskItemComponent', () => {
     expect(component).toBeTruthy();
   });
 });
-

@@ -1,0 +1,54 @@
+<!-- goal-list.component.html -->
+<div class="goals-container">
+  <div *ngIf="goals.length === 0" class="empty-state">
+    <div class="empty-icon"></div>
+    <h3>Empieza a crear tus propias metas</h3>
+    <p>Agrega tu primera meta y convierte tus sueños en realidad.</p>
+  </div>
+
+  <div *ngFor="let goal of goals; let i = index" class="goal-card" [class]="getStatusClass(goal.status)">
+    <div class="goal-header">
+      <div class="goal-title-section">
+        <h3 class="goal-title">{{ goal.title }}</h3>
+        <div class="goal-meta">
+          <span class="category">
+            {{ getCategoryIcon(goal.category) }} {{ goal.category }}
+          </span>
+          <span class="created-date">
+            Creada: {{ formatDate(goal.createdAt) }}
+          </span>
+          <span *ngIf="goal.targetDate" class="target-date" [class.overdue]="isOverdue(goal.targetDate)">
+             Meta: {{ formatDate(goal.targetDate) }}
+            <span *ngIf="isOverdue(goal.targetDate)" class="overdue-text">¡Vencida!</span>
+          </span>
+        </div>
+      </div>
+      
+      <div class="goal-actions">
+        <select 
+          [value]="goal.status" 
+          (change)="onStatusChange(i, $event)"
+          class="status-select"
+        >
+          <option value="planificando"> Planificando</option>
+          <option value="en-progreso">En Progreso</option>
+          <option value="lograda"> Lograda</option>
+        </select>
+        
+        <button class="delete-btn" (click)="onRemoveGoal(goal.id)" title="Eliminar meta">
+          
+        </button>
+      </div>
+    </div>
+
+    <div class="goal-description">
+      <p>{{ goal.description }}</p>
+    </div>
+
+    <div class="goal-footer">
+      <span class="status-badge" [class]="getStatusClass(goal.status)">
+        {{ getStatusIcon(goal.status) }} {{ getStatusText(goal.status) }}
+      </span>
+    </div>
+  </div>
+</div>

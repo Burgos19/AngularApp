@@ -1,26 +1,54 @@
+// app.component.ts
 import { Component } from '@angular/core';
-import { TaskFormComponent } from './components/task-form/task-form';
-import { TaskListComponent } from './components/task-list/task-list';
+import { CommonModule } from '@angular/common';
+import { GoalFormComponent } from './goal-form/goal-form';
+import { GoalListComponent } from './goal-list/goal-list';
+
+export interface Goal {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  status: 'planificando' | 'en-progreso' | 'lograda';
+  createdAt: Date;
+  targetDate?: Date;
+}
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [TaskFormComponent, TaskListComponent],
+  imports: [CommonModule, GoalFormComponent, GoalListComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
 export class AppComponent {
-  tasks: { name: string; status: 'pendiente' | 'terminada' | 'entregada' }[] = [];
+  goals: Goal[] = [];
+  private nextId = 1;
 
-  addTask(taskName: string) {
-    this.tasks.push({ name: taskName, status: 'pendiente' });
+  get stats() {
+    return {
+      planificando: this.goals.filter(g => g.status === 'planificando').length,
+      enProgreso: this.goals.filter(g => g.status === 'en-progreso').length,
+      logradas: this.goals.filter(g => g.status === 'lograda').length
+    };
   }
 
-  removeTask(index: number) {
-    this.tasks.splice(index, 1);
+  addGoal(goalData: Omit<Goal, 'id' | 'createdAt'>) {
+    const newGoal: Goal = {
+      ...goalData,
+      id: this.nextId++,
+      createdAt: new Date()
+    };
+    this.goals.push(newGoal);
   }
 
-  updateTask(index: number, status: 'terminada' | 'entregada') {
-    this.tasks[index].status = status;
+  removeGoal(id: number) {
+    this.goals = this.goals.filter(goal => goal.id !== id);
+  }
+
+  updateGoal(index: number, status: Goal['status']) {
+    if (this.goals[index]) {
+      this.goals[index].status = status;
+    }
   }
 }
